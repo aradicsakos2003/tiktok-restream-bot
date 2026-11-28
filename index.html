@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Számológép</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Számológép">
+      <header class="toolbar">
+        <div class="mode-switch" role="group" aria-label="Számológép mód">
+          <button id="mode-basic" class="mode-btn active" type="button">Alap</button>
+          <button id="mode-sci" class="mode-btn" type="button">Tudományos</button>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button">Világos téma</button>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <div id="expression" class="expression">0</div>
+        <div id="result" class="result">0</div>
+        <div id="status-message" class="status-message"></div>
+      </div>
+
+      <div id="scientific-pad" class="sci-pad hidden" aria-label="Tudományos gombok">
+        <button class="key key-sci" type="button" data-value="sin(">sin</button>
+        <button class="key key-sci" type="button" data-value="cos(">cos</button>
+        <button class="key key-sci" type="button" data-value="tan(">tan</button>
+        <button class="key key-sci" type="button" data-value="sqrt(">√</button>
+        <button class="key key-sci" type="button" data-value="^">xʸ</button>
+
+        <button class="key key-sci" type="button" data-value="log(">log</button>
+        <button class="key key-sci" type="button" data-value="ln(">ln</button>
+        <button class="key key-sci" type="button" data-action="square">x²</button>
+        <button class="key key-sci" type="button" data-action="reciprocal">1/x</button>
+        <button class="key key-sci" type="button" data-value="π">π</button>
+
+        <button class="key key-sci" type="button" data-value="e">e</button>
+        <button class="key key-sci" type="button" data-value="(">(</button>
+        <button class="key key-sci" type="button" data-value=")">)</button>
+        <button class="key key-sci" type="button" data-value="abs(">|x|</button>
+        <button class="key key-sci" type="button" data-value="%">%</button>
+      </div>
+
+      <div id="keypad" class="keypad" aria-label="Alap gombok">
+        <button class="key key-util" type="button" data-action="clear">AC</button>
+        <button class="key key-util" type="button" data-action="backspace">⌫</button>
+        <button class="key key-util" type="button" data-value="%">%</button>
+        <button class="key key-op" type="button" data-value="/">÷</button>
+
+        <button class="key" type="button" data-value="7">7</button>
+        <button class="key" type="button" data-value="8">8</button>
+        <button class="key" type="button" data-value="9">9</button>
+        <button class="key key-op" type="button" data-value="*">×</button>
+
+        <button class="key" type="button" data-value="4">4</button>
+        <button class="key" type="button" data-value="5">5</button>
+        <button class="key" type="button" data-value="6">6</button>
+        <button class="key key-op" type="button" data-value="-">−</button>
+
+        <button class="key" type="button" data-value="1">1</button>
+        <button class="key" type="button" data-value="2">2</button>
+        <button class="key" type="button" data-value="3">3</button>
+        <button class="key key-op" type="button" data-value="+">+</button>
+
+        <button class="key key-util" type="button" data-action="negate">±</button>
+        <button class="key" type="button" data-value="0">0</button>
+        <button class="key" type="button" data-value=".">.</button>
+        <button class="key key-equals" type="button" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <aside class="history-card" aria-label="Előzmények">
+      <header class="history-header">
+        <h2>Előzmények</h2>
+        <button id="clear-history" class="clear-history-btn" type="button">Törlés</button>
+      </header>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+  </main>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "szamologep",
+  "version": "1.0.0",
+  "description": "Modern, reszponzív magyar nyelvű webes számológép alap és tudományos móddal.",
+  "scripts": {
+    "test": "node --test calculator.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
